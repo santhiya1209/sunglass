@@ -1,0 +1,162 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<style>
+  /* Basic styling for the container and body */
+body {
+    background-color: #f8f9fa; /* Light gray background */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.container {
+    background-color: #ffffff; /* White background for the cart area */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 30px; /* Spacing inside the container */
+}
+
+/* Styling for the main heading */
+h2.mb-4 {
+    color: #333;
+    border-bottom: 2px solid #007bff; /* Blue underline */
+    padding-bottom: 15px;
+}
+
+/* Table styling enhancements */
+.table {
+    margin-top: 20px;
+    border-collapse: separate; /* Allows for rounded corners on cells/rows if needed */
+    border-spacing: 0;
+}
+
+.table-light th {
+    background-color: #e9ecef; /* Lighter header background */
+    color: #495057;
+    font-weight: 600;
+}
+
+.table-bordered th, .table-bordered td {
+    border: 1px solid #dee2e6; /* Light gray borders */
+    padding: 15px;
+}
+
+/* Highlight total price row */
+.text-end h4 strong {
+    color: #28a745; /* Green color for emphasis */
+}
+
+/* Button styling (using Bootstrap classes but ensuring good default look) */
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    transition: background-color 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: background-color 0.3s;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+/* Empty cart message styling */
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #bee5eb;
+    padding: 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+/* Basic responsiveness for small screens */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .table thead {
+        display: none; /* Hide table headers on mobile */
+    }
+
+    .table, .table tbody, .table tr, .table td {
+        display: block; /* Make table elements stack */
+        width: 100%;
+    }
+
+    .table tr {
+        margin-bottom: 15px;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .table td {
+        text-align: right !important;
+        padding-left: 50%;
+        position: relative;
+    }
+
+    .table td::before {
+        content: attr(data-label); /* Use data-label for the header on mobile */
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        text-align: left;
+        font-weight: bold;
+        color: #495057;
+    }
+}
+
+</style>
+<div class="container my-5">
+  <h2 class="mb-4 text-center">Your Shopping Cart</h2>
+
+  {% if cart %}
+    <table class="table table-bordered align-middle text-center shadow">
+      <thead class="table-light">
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart %}
+        <tr>
+          <td>{{ item.product.title }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.price }}</td>
+          <td>₹{{ item.total_price }}</td>
+          <td>
+            <a href="{% url 'shop:cart_remove' item.product.id %}" class="btn btn-danger btn-sm">Remove</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="text-end mt-3">
+      <h4><strong>Total:</strong> ₹{{ cart.get_total_price }}</h4>
+      <a href="{% url 'shop:checkout' %}" class="btn btn-primary mt-3">Proceed to Checkout</a>
+    </div>
+
+  {% else %}
+    <div class="alert alert-info text-center">
+      Your cart is empty.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

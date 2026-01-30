@@ -1,0 +1,108 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<style>
+/* =========================
+   CHECKOUT PAGE STYLING
+========================= */
+
+/* Main container */
+.checkout-container {
+    max-width: 700px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.checkout-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+}
+
+/* Page heading */
+.checkout-container h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0b1c2d;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Form styling */
+.checkout-container form p {
+    margin-bottom: 1rem;
+}
+
+.checkout-container form label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: #0b1c2d;
+}
+
+.checkout-container form input,
+.checkout-container form select,
+.checkout-container form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #f8fafc;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.checkout-container form input:focus,
+.checkout-container form select:focus,
+.checkout-container form textarea:focus {
+    border-color: #00bcd4;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.3);
+}
+
+/* Submit button styling */
+.checkout-container .btn-success {
+    background-color: #0b1c2d;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.checkout-container .btn-success:hover {
+    background-color: #00bcd4;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .checkout-container {
+        padding: 30px 20px;
+        margin: 30px 10px;
+    }
+
+    .checkout-container h2 {
+        font-size: 1.7rem;
+    }
+}
+</style>
+
+<div class="checkout-container">
+    <h2>Checkout</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success w-100 mt-3">Place Order</button>
+    </form>
+</div>
+{% endblock %}

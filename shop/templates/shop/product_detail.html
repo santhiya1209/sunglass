@@ -1,0 +1,100 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Custom styles for the product page */
+
+/* Style for the product title */
+.fw-bold {
+  color: #333; /* Darker color for the title */
+  font-size: 2.2rem; /* Slightly larger font size */
+}
+
+/* Style for the product category */
+.text-muted {
+  font-style: italic;
+  color: #6c757d; /* Standard Bootstrap muted text color */
+}
+
+/* Style for the product description */
+p {
+  line-height: 1.6;
+  color: #444;
+}
+
+/* Style for the product price */
+.text-primary.fw-bold {
+  color: #007bff; /* Standard Bootstrap primary color */
+  font-size: 1.8rem;
+  margin-top: 15px; /* Add some space above the price */
+}
+
+/* Style for the "In Stock" and "Out of Stock" badges */
+.badge {
+  padding: 0.5em 0.8em;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+}
+
+/* Custom style for the "Add to Cart" button */
+.btn-primary {
+  background-color: #28a745; /* Custom green background */
+  border-color: #28a745;
+  transition: background-color 0.3s ease; /* Smooth transition on hover */
+}
+
+.btn-primary:hover {
+  background-color: #218838; /* Darker green on hover */
+  border-color: #1e7e34;
+}
+
+/* Custom style for the "Checkout" button */
+.btn-outline-success {
+  border-color: #28a745;
+  color: #28a745;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover {
+  background-color: #28a745;
+  color: #fff;
+}
+
+/* Adjust spacing for the button group */
+.d-flex.gap-2 {
+  margin-top: 20px;
+}
+</style>
+<div class="container my-5">
+    <div class="row align-items-center">
+        <!-- Product Image -->
+        <div class="col-md-6">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.title }}">
+            {% else %}
+            <img src="{% static 'shop/no-image.png' %}" class="img-fluid rounded shadow" alt="No Image">
+            {% endif %}
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <h2 class="fw-bold">{{ product.title }}</h2>
+            <p class="text-muted">{{ product.category.name }}</p>
+            <p>{{ product.description }}</p>
+            <h4 class="text-primary fw-bold">₹{{ product.price }}</h4>
+            <p>
+                {% if product.stock > 0 %}
+                    <span class="badge bg-success">In Stock</span>
+                {% else %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+            </p>
+            <div class="d-flex gap-2">
+                <a href="{% url 'shop:cart_add' product.id %}" class="btn btn-primary">Add to Cart</a>
+                <a href="{% url 'shop:checkout' %}" class="btn btn-outline-success">Checkout</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

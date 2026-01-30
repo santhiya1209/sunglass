@@ -1,0 +1,134 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(to right, #74ebd5, #acb6e5);
+        margin: 0;
+        padding: 0;
+    }
+
+    .order-success-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        padding: 20px;
+    }
+
+    .success-message-box {
+        background: white;
+        padding: 50px 40px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 520px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Decorative top circle */
+    .success-message-box::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        left: -80px;
+        width: 180px;
+        height: 180px;
+        background: #3DC480;
+        border-radius: 50%;
+        opacity: 0.2;
+    }
+
+    /* Decorative bottom circle */
+    .success-message-box::after {
+        content: "";
+        position: absolute;
+        bottom: -90px;
+        right: -90px;
+        width: 200px;
+        height: 200px;
+        background: #3DC480;
+        border-radius: 50%;
+        opacity: 0.15;
+    }
+
+    .success-icon {
+        font-size: 70px;
+        color: #3DC480;
+        margin-bottom: 15px;
+    }
+
+    .order-success-title {
+        font-size: 2.3rem;
+        font-weight: bold;
+        color: #2e7d32;
+        margin-bottom: 15px;
+    }
+
+    .order-details {
+        font-size: 1.2rem;
+        color: #444;
+        margin: 8px 0;
+    }
+
+    .order-total {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #222;
+        margin-top: 20px;
+    }
+
+    .success-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 28px;
+        background: #3DC480;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .success-btn:hover {
+        background: #2fa66c;
+        transform: scale(1.05);
+    }
+
+</style>
+
+<div class="order-success-container">
+    <div class="success-message-box">
+
+        <!-- Success Icon -->
+        <div class="success-icon">✅</div>
+
+        <!-- Title -->
+        <h2 class="order-success-title">Order Placed Successfully!</h2>
+
+        <!-- Details -->
+        <p class="order-details">
+            Thank you for shopping with <b>TrendyTints</b> 💖
+        </p>
+
+        <p class="order-details">
+            Your Order ID: <b>#{{ order.id }}</b>
+        </p>
+
+        <p class="order-total">
+            Total Paid: ₹{{ order.get_total_cost }}
+        </p>
+
+        <!-- Button -->
+       <a href="{% url 'shop:home' %}" class="success-btn">
+    Go to Home 🏠
+</a>
+
+    </div>
+</div>
+
+{% endblock %}

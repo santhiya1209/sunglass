@@ -1,0 +1,282 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* ===============================
+   HOME PAGE – COMPANY STYLE
+================================ */
+
+/* Hero Banner */
+.hero-section {
+    position: relative;
+    height: 85vh;
+    background: url("{% static 'css/images/banner.png' %}") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)
+    );
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    color: #ffffff;
+    max-width: 750px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #e5e7eb;
+}
+
+.hero-content a {
+    background: #00bcd4;
+    color: #ffffff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero-content a:hover {
+    background: #0b1c2d;
+}
+
+/* Feature Highlights */
+.features {
+    padding: 70px 0;
+    background: #ffffff;
+}
+
+.feature-box {
+    text-align: center;
+    padding: 30px;
+    border-radius: 18px;
+    transition: all 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+}
+
+.feature-box i {
+    font-size: 2.5rem;
+    color: #00bcd4;
+    margin-bottom: 15px;
+}
+
+.feature-box h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Categories */
+.categories {
+    padding: 70px 0;
+    background: #f8fafc;
+}
+
+.category-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+    transform: scale(1.03);
+}
+
+.category-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.category-card .category-name {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Featured Products */
+.featured-products {
+    padding: 70px 0;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-card img {
+    border-radius: 20px 20px 0 0;
+}
+
+.product-card .card-body {
+    text-align: center;
+}
+
+/* Trust Section */
+.trust-section {
+    background: #0b1c2d;
+    color: #ffffff;
+    padding: 60px 0;
+}
+
+.trust-box {
+    text-align: center;
+}
+
+.trust-box i {
+    font-size: 2.2rem;
+    color: #00bcd4;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section {
+        height: 70vh;
+    }
+}
+</style>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>See the World in Style</h1>
+        <p>
+            Discover premium eyewear crafted for comfort, clarity,
+            and confidence – only at Trendy Tints.
+        </p>
+        <a href="{% url 'shop:home' %}">Shop Now</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features container">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-box">
+                <i class="bi bi-shield-check"></i>
+                <h5>100% Authentic Products</h5>
+                <p>High-quality frames and lenses with guaranteed authenticity.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-box">
+                <i class="bi bi-truck"></i>
+                <h5>Fast & Safe Delivery</h5>
+                <p>Quick delivery with secure packaging across India.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-box">
+                <i class="bi bi-star"></i>
+                <h5>Trusted by Thousands</h5>
+                <p>Loved by customers for quality, comfort, and style.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Shop by Category</h2>
+        <div class="row g-4">
+            {% for cat in categories %}
+            <div class="col-md-4">
+                <a href="{% url 'shop:category_products' cat.slug %}">
+                    <div class="category-card">
+                        <img src="{{ cat.image.url }}" alt="{{ cat.name }}">
+                        <div class="category-name">{{ cat.name }}</div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-products container">
+    <h2 class="text-center mb-5 fw-bold">Trending Glasses</h2>
+    <div class="row g-4">
+        {% for product in products|slice:":6" %}
+        <div class="col-md-4">
+            <div class="product-card card">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body">
+                    <h5>{{ product.name }}</h5>
+                    <p class="fw-bold text-primary">₹{{ product.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- TRUST SECTION -->
+<section class="trust-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 trust-box">
+                <i class="bi bi-patch-check"></i>
+                <p>Quality Checked</p>
+            </div>
+            <div class="col-md-3 trust-box">
+                <i class="bi bi-eye"></i>
+                <p>Precision Lenses</p>
+            </div>
+            <div class="col-md-3 trust-box">
+                <i class="bi bi-award"></i>
+                <p>Style Guaranteed</p>
+            </div>
+            <div class="col-md-3 trust-box">
+                <i class="bi bi-headset"></i>
+                <p>24/7 Support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

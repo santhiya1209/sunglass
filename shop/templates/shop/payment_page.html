@@ -1,0 +1,56 @@
+<style>
+    /* Styles for the container of the Razorpay form */
+#razorpay-form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+/* Styles for the hidden input fields */
+#razorpay-form input[type="hidden"] {
+  display: none;
+}
+
+/* A more specific style for the button to ensure it overrides default styles */
+.razorpay-payment-button {
+  background-color: #F37254; /* Matches the data-theme.color */
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.razorpay-payment-button:hover {
+  background-color: #d15a40; /* Slightly darker shade on hover */
+}
+</style>
+<form id="razorpay-form" method="POST" action="{% url 'shop:payment_success' %}">
+    {% csrf_token %}
+    <script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        data-key="{{ razorpay_key_id }}"
+        data-amount="{{ amount }}"
+        data-currency="{{ currency }}"
+        data-order_id="{{ razorpay_order_id }}"
+        data-buttontext="Pay Now"
+        data-name="Trendy TintsShop"
+        data-description="Purchase"
+        data-image=""
+        data-prefill.name="{{ order.name }}"
+        data-prefill.email="{{ order.email }}"
+        data-theme.color="#F37254">
+    </script>
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+</form>
+
+

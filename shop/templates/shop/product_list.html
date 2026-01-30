@@ -1,0 +1,167 @@
+{% extends "shop/base.html" %}
+{% load static %}
+{% load shop_extras %}
+
+{% block content %}
+<style>
+    /* Ensure the body has some padding and a light background color */
+body {
+    background-color: #f8f9fa;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Style the main container for better presentation */
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Customize the search input group for a modern look */
+.input-group .form-control {
+    border-radius: 0.25rem 0 0 0.25rem; /* Match Bootstrap's default border-radius */
+}
+
+.input-group .btn-outline-secondary {
+    border-radius: 0 0.25rem 0.25rem 0;
+    border-color: #ced4da;
+    color: #495057;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background-color: #e2e6ea;
+    border-color: #dae0e5;
+}
+
+/* Style the filter form headings */
+h3 {
+    margin-top: 30px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Adjust the rendering of filter form paragraphs */
+/* Note: '.as_p' renders inputs within <p> tags, which might need specific adjustments */
+form p {
+    margin-bottom: 15px;
+}
+
+form select, form input[type="checkbox"], form input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+/* Style the product cards for a clean, uniform height appearance */
+.card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none; /* Remove default border as shadow is used */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure images fit nicely within the card */
+.card-img-top {
+    height: 200px; /* Fixed height for uniformity */
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    border-top-left-radius: 0.25rem;
+    border-top-right-radius: 0.25rem;
+}
+
+/* Adjust card body padding */
+.card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    margin-bottom: 1rem;
+}
+
+/* Style for the price display */
+.fw-bold {
+    color: #007bff; /* Primary color for price */
+    font-size: 1.1rem;
+}
+
+/* Spacing adjustments for the buttons */
+.d-grid.gap-2 > .btn {
+    margin-top: 0.5rem; /* Add some space between buttons */
+}
+</style>
+<div class="container my-5">
+    <!-- Search Form -->
+    <form method="get" action="{% url 'shop:product_list' %}">
+        <div class="input-group mb-3">
+            <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q|default_if_none:"" }}" class="form-control">
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <!-- Filter Form -->
+    <h3>Filter Products</h3>
+    <form method="get" action="">
+        {{ filter.form.as_p }}
+        <!-- Renders all filter fields as paragraphs -->
+        <button type="submit" class="btn btn-primary mt-2">Apply Filters</button>
+    </form>
+
+    <h2 class="mb-4 text-center mt-5">All Products</h2>
+
+    <!-- Product List -->
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.title }}">
+                {% else %}
+                <img src="{% static 'shop/no-image.png' %}" class="card-img-top" alt="No Image">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.title }}</h5>
+                    <p class="card-text text-muted">{{ product.category.name }}</p>
+                    <p class="fw-bold">₹{{ product.price }}</p>
+
+                    {% if product.stock > 0 %}
+                    <span class="badge bg-success mb-2">In Stock</span>
+                    {% else %}
+                    <span class="badge bg-danger mb-2">Out of Stock</span>
+                    {% endif %}
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ product.get_absolute_url }}" class="btn btn-outline-primary btn-sm">View Details</a>
+                        <!-- The 'Add to Cart' link might require a POST request in a real application, but this follows the original structure -->
+                        <a href="{% url 'shop:cart_add' product.id %}" class="btn btn-primary btn-sm">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

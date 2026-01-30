@@ -1,0 +1,77 @@
+/* General Body Styling */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+main {
+    flex: 1; /* Ensures main content takes up remaining vertical space */
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Navbar Styling */
+.navbar-brand {
+    color: #333 !important;
+}
+
+.navbar-nav .nav-link {
+    color: #555 !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #000 !important;
+}
+
+/* Cart badge styling */
+.nav-item .badge {
+    font-size: 0.75em;
+    padding: 0.35em 0.65em;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #f8f9fa; /* Bootstrap bg-light color */
+    color: #6c757d; /* Bootstrap text-secondary color */
+    padding: 20px 0;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+footer nav a {
+    color: #007bff; /* Bootstrap primary color */
+    text-decoration: none;
+}
+
+footer nav a:hover {
+    text-decoration: underline;
+}
+/* Add a class to the image container for positioning context */
+.banner-container {
+    position: relative; /* Essential for positioning text absolutely within it */
+}
+
+/* Style for the text overlay */
+.banner-text {
+    position: absolute; /* Position the text over the image */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Precise centering using transform */
+    color: white; /* Make text readable over the banner */
+    text-shadow: 2px 2px 4px #000000; /* Add a shadow for better visibility */
+    font-size: 3rem; /* Large font size for impact (adjust as needed) */
+    font-weight: bold;
+    /* Ensure the text is above the image */
+    z-index: 10; 
+}
+
+/* Optional: Add some padding to the main content area */
+.main-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
